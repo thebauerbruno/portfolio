@@ -1,0 +1,312 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Bruno Bauer: videa a fotky pro kino</title>
+<meta name="claude:search" content="Portfolio tvůrce krátkých videí a fotek připravené pro vedení kina, postavené na budování vlastního jména místo kopírování trendů. Tři přehrávatelná videa s desítkami tisíc zhlédnutí, návrh formátů pro kino, fotky z focení značky, případová studie a postup spolupráce. Risografový vzhled jako kinoprogram.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700;900&display=swap" rel="stylesheet">
+<style>
+/* VOICE: sebevědomé, věcné, vykání; podklad, se kterým jde provozní za vedením
+   IDEA: risografový leták jako kinoprogram; vstupenky a filmový pás
+   PICTURE: skutečná fotka z focení a telefon, ve kterém hraje nejlepší video
+   COLOUR and TYPE: krémová, limetková, orchidejová, lahvová; Archivo 900 + 500
+   LAYOUT: úvod s čísly, videa, formáty pro kino, focení, případovka, kdo jsem, postup */
+:root{color-scheme:light dark;--bg:light-dark(#F4F1EA,#0F2E22);--ink:light-dark(#0F2E22,#F4F1EA);--lim:#7AA300;--orc:#CA72C4;--soft:light-dark(#e9e4d8,#16392b);--mut:light-dark(#4a5a52,#b9c4bd)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:500 16px/1.55 Archivo,system-ui,sans-serif;overflow-x:clip}
+.band{padding:clamp(36px,5vw,80px) max(5vw,16px)}
+.in{max-width:1240px;margin:0 auto}
+h1,h2,h3{font-weight:900;line-height:1.05;text-wrap:balance;margin:0}
+h1{font-size:clamp(36px,5.6vw,60px);letter-spacing:-.01em}
+h2{font-size:clamp(28px,3.8vw,44px);margin-bottom:14px}
+h3{font-size:20px;margin-bottom:6px}
+p{max-width:66ch;margin:0 0 12px}
+a{color:inherit}
+.riso{text-shadow:3px 3px 0 var(--orc)}
+.lead{font-size:17px;color:var(--mut)}
+.tag{display:inline-block;background:var(--lim);color:#0F2E22;font-weight:700;font-size:14px;padding:4px 10px;margin:0 6px 6px 0}
+.tag.o{background:var(--orc)}
+.dot{background-image:radial-gradient(rgba(202,114,196,.55) 1.6px,transparent 1.8px);background-size:9px 9px}
+
+/* hero */
+.hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,5vw,72px);align-items:center}
+.stage{position:relative;aspect-ratio:1/1.02;background-color:var(--lim)}
+.stage .ph{position:absolute;left:7%;top:7%;width:60%;height:80%;object-fit:cover;object-position:50% 20%;border:7px solid #F4F1EA;box-shadow:10px 10px 0 var(--orc);transform:rotate(-3deg)}
+.mini{position:absolute;right:6%;bottom:6%;width:38%;background:#0F2E22;padding:8px;border-radius:22px;box-shadow:8px 8px 0 #0F2E22,8px 8px 0 2px var(--orc);transform:rotate(4deg)}
+.mini video{display:block;width:100%;aspect-ratio:9/16;object-fit:cover;border-radius:15px;background:#0F2E22}
+.stamp{position:absolute;right:4%;top:8%;background:#F4F1EA;color:#0F2E22;border:3px solid #0F2E22;font-weight:900;font-size:clamp(15px,1.8vw,20px);padding:6px 12px;transform:rotate(6deg);box-shadow:4px 4px 0 var(--orc)}
+.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:26px}
+.st b{display:block;font-size:clamp(30px,4vw,46px);font-weight:900;line-height:1;color:var(--lim);text-shadow:2px 2px 0 var(--orc);white-space:nowrap}
+.st span{font-size:14px;color:var(--mut)}
+
+/* video */
+.dark{background:#0F2E22;color:#F4F1EA}
+.dark .lead,.dark .st span,.dark .src,.dark .big span{color:#b9c4bd}
+.vid{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:clamp(28px,5vw,80px);align-items:center}
+.phone{position:relative;max-width:340px;margin:0 auto;width:100%;background:#071a13;padding:12px;border-radius:34px;box-shadow:12px 12px 0 var(--orc)}
+.phone::before{content:"";position:absolute;inset:-22px -22px auto auto;width:120px;height:120px;background:var(--lim);z-index:-1}
+.phone video{display:block;width:100%;aspect-ratio:9/16;object-fit:cover;border-radius:24px;background:#000}
+.snd{position:absolute;left:24px;bottom:24px;min-height:44px;border:0;background:#F4F1EA;color:#0F2E22;font:900 14px Archivo,sans-serif;padding:10px 14px;cursor:pointer;box-shadow:3px 3px 0 var(--orc)}
+.snd:focus-visible,.btn:focus-visible{outline:3px solid var(--orc);outline-offset:3px}
+.big b{display:block;font-size:clamp(64px,11vw,136px);font-weight:900;line-height:.9;letter-spacing:-.03em;color:var(--lim);text-shadow:6px 6px 0 var(--orc);white-space:nowrap}
+.big span{display:block;font-size:16px;margin-top:10px;max-width:46ch}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0}
+.chips span{border:2px solid #F4F1EA;padding:4px 10px;font-size:14px;font-weight:700}
+.tick{background:var(--orc);color:#0F2E22;overflow:hidden;border-block:3px solid #0F2E22;padding:12px 0}
+.tr{display:flex;gap:28px;width:max-content;align-items:center;font-weight:900;font-size:clamp(16px,2vw,22px);white-space:nowrap}
+.tr i{width:14px;height:14px;background:var(--lim);border:2px solid #0F2E22;transform:rotate(45deg)}
+@media(prefers-reduced-motion:no-preference){.tr{animation:mv 38s linear infinite}@keyframes mv{to{transform:translateX(-50%)}}}
+.reels{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(20px,3vw,40px);margin-top:30px;align-items:start}
+.reel .phone{max-width:300px;margin:0 0 22px}
+.reel.r1 .phone{box-shadow:12px 12px 0 var(--orc)}.reel.r2 .phone{box-shadow:12px 12px 0 var(--lim)}.reel.r3 .phone{box-shadow:12px 12px 0 #F4F1EA}
+.reel.r2{margin-top:44px}
+.reel .phone::before{display:none}
+.num b{display:block;font-size:clamp(44px,5.5vw,72px);font-weight:900;line-height:.9;letter-spacing:-.02em;color:var(--lim);text-shadow:4px 4px 0 var(--orc)}
+.num span{font-weight:700;color:#b9c4bd}
+.reel h3{margin-top:12px}
+.reel p{color:#b9c4bd;font-size:15px}
+.btn.sm{padding:10px 14px;font-size:14px}
+@media(max-width:900px){.reels{grid-template-columns:none;grid-auto-flow:column;grid-auto-columns:minmax(260px,78%);overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:14px}.reel{scroll-snap-align:start}.reel.r2{margin-top:0}}
+.btn{display:inline-block;background:var(--lim);color:#0F2E22;font-weight:900;padding:12px 18px;text-decoration:none;box-shadow:4px 4px 0 var(--orc);min-height:44px}
+
+/* gallery */
+.gal{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));grid-auto-rows:clamp(110px,13vw,170px);gap:16px;margin-top:26px}
+.gal figure{margin:0;position:relative;overflow:hidden;grid-column:span 4;grid-row:span 2}
+.gal .w{grid-column:span 8}
+.gal img{display:block;width:100%;height:100%;object-fit:cover;transition:transform .5s}
+.gal figure:hover img{transform:scale(1.04)}
+.gal figure::after{content:"";position:absolute;inset:0;box-shadow:inset 0 0 0 1px rgba(15,46,34,.15)}
+.gal figcaption{position:absolute;left:12px;bottom:12px;background:#F4F1EA;color:#0F2E22;font-size:13px;font-weight:700;padding:3px 8px;box-shadow:3px 3px 0 var(--orc)}
+
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px;margin-top:18px}
+.card{border:2px solid currentColor;padding:18px;background:var(--bg)}
+.dark .card{background:#16392b}
+.card .n{font-weight:900;color:var(--orc);font-size:14px}
+.steps{list-style:none;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:16px}
+.steps li{border-top:4px solid var(--lim);padding-top:10px}
+.steps li b{display:block;font-size:18px;margin-bottom:4px}
+.src{font-size:13px;color:var(--mut);margin-top:14px}
+footer b{font-size:26px}
+@media(max-width:820px){.hero,.vid{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){.gal{grid-template-columns:minmax(0,1fr) minmax(0,1fr);grid-auto-rows:150px;gap:10px}.gal figure{grid-column:span 1}.gal .w{grid-column:span 2}.stats{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}}
+@media(prefers-reduced-motion:reduce){.gal img{transition:none}}
+
+/* kino */
+.strip{background:#0F2E22;color:#F4F1EA;overflow:hidden;padding:0;border-block:0}
+.strip .tr{padding:14px 0;position:relative}
+.strip::before,.strip::after{content:"";display:block;height:12px;background:repeating-linear-gradient(90deg,transparent 0 10px,#F4F1EA 10px 22px,transparent 22px 34px);opacity:.9;margin:6px 0}
+.strip .tr i{background:var(--orc);border-color:#F4F1EA}
+.tix{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:26px}
+.tk{position:relative;background:#F4F1EA;color:#0F2E22;border:2px solid #0F2E22;padding:12px 10px 12px 20px;box-shadow:5px 5px 0 var(--orc)}
+.tk::before{content:"";position:absolute;left:8px;top:8px;bottom:8px;border-left:2px dashed #0F2E22;opacity:.5}
+.tk b{display:block;font-size:clamp(22px,2.4vw,34px);font-weight:900;line-height:1;color:#0F2E22;white-space:nowrap}
+.tk span{display:block;font-size:13px;color:#4a5a52;margin-top:4px}
+.tk em{display:block;font-style:normal;font-weight:900;font-size:11px;letter-spacing:.12em;color:var(--lim);margin-bottom:6px}
+.fmt{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:16px;margin-top:22px;counter-reset:f}
+.fmt .card{position:relative;padding-top:44px}
+.fmt .card::before{counter-increment:f;content:"0" counter(f);position:absolute;left:18px;top:12px;font-weight:900;font-size:22px;color:var(--lim);text-shadow:2px 2px 0 var(--orc)}
+.fmt .card p{font-size:15px;margin:0}
+.story{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,5vw,72px);align-items:start}
+.story ul{list-style:none;padding:0;margin:0;display:grid;gap:12px}
+.story li{border-left:4px solid var(--orc);padding:4px 0 4px 14px}
+.story li b{display:block}
+.why{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px;margin-top:20px}
+.why div{background:var(--lim);color:#0F2E22;padding:18px;box-shadow:5px 5px 0 #0F2E22}
+.why b{display:block;font-size:19px;font-weight:900;margin-bottom:4px}
+@media(max-width:820px){.story{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){.tix{grid-template-columns:minmax(0,1fr)}}
+
+.vs{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:0;margin-top:24px;border:3px solid var(--ink);box-shadow:8px 8px 0 var(--orc)}
+.vs>div{padding:clamp(18px,3vw,32px)}
+.vs .no{background:var(--soft)}
+.vs .yes{background:var(--lim);color:#0F2E22}
+.vs h3{font-size:22px;margin-bottom:14px}
+.vs ul{list-style:none;padding:0;margin:0;display:grid;gap:14px}
+.vs li b{display:block;font-size:17px}
+.vs .no li{color:var(--mut)}.vs .no li b{color:var(--ink);text-decoration:line-through;text-decoration-color:var(--orc);text-decoration-thickness:3px}
+.vs .yes li{border-left:4px solid #0F2E22;padding-left:12px}
+.quote{margin:28px 0 0;font-weight:900;font-size:clamp(22px,3vw,32px);line-height:1.15;max-width:30ch}
+@media(max-width:700px){.vs{grid-template-columns:minmax(0,1fr)}}
+</style>
+</head>
+<body>
+
+<section class="band"><div class="in hero">
+  <div>
+    <span class="tag">Bruno Bauer</span><span class="tag o">podklad pro vedení kina</span>
+    <h1 class="riso" style="margin-top:12px">Videa, kvůli kterým lidi odloží mobil a koupí si lístek.</h1>
+    <p class="lead" style="margin-top:18px">Jak jsme se domluvili, posílám ukázky a návrh. Vymyslím, napíšu, natočím, nafotím, sestříhám a vydám. Nejde mi o to naskočit na další trend. Chci, aby vaše kino mělo na sítích vlastní jméno a lidi k vám chodili, protože chtějí, ne protože jim vyjel cizí vtip.</p>
+    <div class="tix">
+      <div class="tk"><em>VSTUPENKA 01</em><b>174 000</b><span>zhlédnutí nejlepšího reelu pro Olio Italiano</span></div>
+      <div class="tk"><em>VSTUPENKA 02</em><b>67 100</b><span>zhlédnutí nejlepšího videa pro Naturapuru</span></div>
+      <div class="tk"><em>VSTUPENKA 03</em><b>91 400</b><span>zhlédnutí nového profilu za prvních 5 týdnů</span></div>
+    </div>
+  </div>
+  <div class="stage dot" aria-label="Fotka z focení a telefon s videem">
+    <img class="ph" src="f/p-smile.jpg" alt="Majitelka Olio Italiano s lahví oleje a talířem v kuchyni">
+    <span class="stamp">174 000 ZHLÉDNUTÍ</span>
+    <div class="mini"><video src="f/olio174.mp4" poster="f/olio174.jpg" autoplay muted loop playsinline aria-label="Ukázka nejlepšího videa"></video></div>
+  </div>
+</div></section>
+
+<div class="tick strip" aria-hidden="true"><div class="tr">
+  <span>174 000 zhlédnutí · Olio Italiano</span><i></i><span>75 300 · Olio Italiano</span><i></i><span>72 300 · Olio Italiano</span><i></i><span>67 100 · Naturapura</span><i></i><span>91 400 za 5 týdnů · Dominik</span><i></i><span>27 300 · Dominik</span><i></i>
+  <span>174 000 zhlédnutí · Olio Italiano</span><i></i><span>75 300 · Olio Italiano</span><i></i><span>72 300 · Olio Italiano</span><i></i><span>67 100 · Naturapura</span><i></i><span>91 400 za 5 týdnů · Dominik</span><i></i><span>27 300 · Dominik</span><i></i>
+</div></div>
+
+<section class="band dark"><div class="in">
+  <span class="tag o">nejlepší videa</span>
+  <h2>Tři obory, přes 268 000 zhlédnutí na třech videích</h2>
+  <p class="lead">Olivové oleje, doplňky stravy, finance. Žádný z těch oborů není tak vděčný jako kino, a přesto tahle videa lidi dokoukali. Klikněte na zvuk a pusťte si je.</p>
+  <div class="reels">
+    <article class="reel r1">
+      <div class="phone"><video src="f/olio174.mp4" poster="f/olio174.jpg" autoplay muted loop playsinline preload="metadata"></video><button class="snd" type="button" aria-pressed="false">Pustit zvuk</button></div>
+      <div class="num"><b>174 000</b><span>zhlédnutí</span></div>
+      <h3>Olio Italiano: „Olej?“</h3>
+      <p>Krátký skeč s autem, kde má olej hlavní roli. Další dva reely Olia mají 75 300 a 72 300.</p>
+      <a class="btn sm" href="https://www.instagram.com/olioitalianocz/reel/Dcb4A7Mi_u-/">Na Instagramu</a>
+    </article>
+    <article class="reel r2">
+      <div class="phone"><video src="f/natura-67k.mp4" poster="f/natura-67k.jpg" autoplay muted loop playsinline preload="metadata"></video><button class="snd" type="button" aria-pressed="false">Pustit zvuk</button></div>
+      <div class="num"><b>67 100</b><span>zhlédnutí</span></div>
+      <h3>Naturapura: „Omega-3 nejsou jen o srdci.“</h3>
+      <p>Majitelka mluví do kamery, já přidám titulky po slovech, vložené záběry, číslované body a produkt v obraze.</p>
+      <a class="btn sm" href="https://www.instagram.com/naturapura.eshop/reel/DakrWEvlYET/">Na Instagramu</a>
+    </article>
+    <article class="reel r3">
+      <div class="phone"><video src="f/dominik27.mp4" poster="f/dominik27.jpg" autoplay muted loop playsinline preload="metadata"></video><button class="snd" type="button" aria-pressed="false">Pustit zvuk</button></div>
+      <div class="num"><b>27 300</b><span>zhlédnutí</span></div>
+      <h3>Dominik: „Tři roky jsem jezdil k nehodám.“</h3>
+      <p>Bývalý policista radí, co dělat po nehodě. Scénář, natáčení, střih, barevné titulky a série „Z policie“.</p>
+      <a class="btn sm" href="https://www.instagram.com/hodofinance/reel/Dffku34xvws/">Na Instagramu</a>
+    </article>
+  </div>
+  <p class="src">Veřejné počty zhlédnutí na Instagramu (@olioitalianocz, @naturapura.eshop, @hodofinance) k 10. 12. 2026. U všech tří jde o jejich nejsledovanější reel.</p>
+</div></section>
+
+<section class="band"><div class="in">
+  <span class="tag o">jak pracuju</span>
+  <h2 class="riso">Nekopíruju trendy. Stavím jméno vašeho kina.</h2>
+  <p class="lead">Na trendu se dá rychle nasbírat sledujících. Jenže ti přišli kvůli nápadu, který vymyslel někdo jiný, a s dalším trendem zase odejdou. Lístek si nekoupí. Já dělám obsah, podle kterého lidi poznají právě vás a který přivádí ty, kdo mají o kino opravdu zájem.</p>
+  <div class="vs">
+    <div class="no">
+      <h3>Kopírování trendů</h3>
+      <ul>
+        <li><b>Follow kvůli cizímu nápadu</b>Lidi sledují trend, ne vás. Za týden neví, kdo jste.</li>
+        <li><b>Vypadá jako tisíc dalších</b>Stejný zvuk, stejný střih, logo by šlo vyměnit za jakékoli jiné.</li>
+        <li><b>Měří se lajky</b>Velká čísla, prázdné sály.</li>
+      </ul>
+    </div>
+    <div class="yes">
+      <h3>Co dělám já</h3>
+      <ul>
+        <li><b>Diváci, kteří přišli kvůli vám</b>Obsah postavený na vašem programu, sálech a lidech. Kdo dá follow, chce vědět, co u vás hrajete.</li>
+        <li><b>Poznají vás bez loga</b>Vlastní vzhled, vlastní formáty a vlastní tváře. U každého klienta nejdřív projdu konkurenci a najdu, co nikdo jiný nedělá.</li>
+        <li><b>Měří se zájem</b>Dotazy na program, zprávy, rezervace a lidi, kteří se vrací.</li>
+      </ul>
+    </div>
+  </div>
+  <p class="quote">Trend vám dá na týden pozornost. Jméno vám přivede diváky na roky.</p>
+</div></section>
+
+<section class="band"><div class="in">
+  <span class="tag">návrh pro vaše kino</span>
+  <h2 class="riso">Co bych u vás točil</h2>
+  <p class="lead">Kino má obsah, o kterém ostatní firmy můžou jen snít: každý týden nové premiéry, tma, plátno, popcorn a lidi, kteří vychází ze sálu s emocí. Stačí to natočit tak, aby se na to dalo koukat.</p>
+  <div class="fmt">
+    <div class="card"><h3>Premiéra týdne za 30 vteřin</h3><p>Každý týden jeden film, proč na něj jít právě k vám. Krátce, s hookem, bez spoilerů.</p></div>
+    <div class="card"><h3>Reakce po filmu</h3><p>Lidi hned po promítání řeknou jednu větu. Nejupřímnější reklama, jakou kino může mít.</p></div>
+    <div class="card"><h3>Zákulisí</h3><p>Promítací kabina, jak se chystá sál, kolik popcornu padne o víkendu. Věci, které divák nikdy neuvidí.</p></div>
+    <div class="card"><h3>Skeče z kina</h3><p>Ten, kdo šustí, ten, kdo kouká do mobilu, ten, kdo komentuje. Humor, ve kterém se pozná každý. Stejný princip jako reel se 174 000.</p></div>
+    <div class="card"><h3>Akce a speciální projekce</h3><p>Filmové noci, maratony, dětská představení, festivaly. Pozvánka, která se sdílí, a sestřih, který láká na příště.</p></div>
+    <div class="card"><h3>Tváře kina</h3><p>Lidi z pokladny, baru a vedení. Kino s tváří není jen budova, je to místo, kam se chodí za někým.</p></div>
+  </div>
+  <div class="why">
+    <div><b>Víc prodaných lístků</b>Video odkazuje rovnou na program a rezervaci.</div>
+    <div><b>Mladší diváci</b>Lidi kolem třicítky tráví čas na Instagramu a TikToku, ne u plakátů.</div>
+    <div><b>Stálý rytmus</b>Pravidelná videa podle programu, ne jednorázová kampaň.</div>
+  </div>
+</div></section>
+
+<section class="band" style="background:var(--soft)"><div class="in">
+  <span class="tag">fotky</span>
+  <h2 class="riso">Focení pro Olio Italiano</h2>
+  <p class="lead">Lidé za značkou, produkty i atmosféra, všechno z jednoho focení. Fotky pak slouží na web, do příspěvků i na obálky videí. U vás by to byl sál, světlo z promítačky, bar s popcornem a lidi, kteří kino dělají.</p>
+  <div class="gal">
+    <figure class="w"><img src="f/p-family-kitchen.jpg" alt="Tři ženy ochutnávají v kuchyni s olejem"><figcaption>Lidé za značkou</figcaption></figure>
+    <figure><img src="f/p-elisabetta.jpg" alt="Majitelka s lahví oleje v kuchyni" style="object-position:50% 25%"><figcaption>Portrét</figcaption></figure>
+    <figure><img src="f/p-pour-burrata.jpg" alt="Olej stéká na burratu s rajčaty a bazalkou"><figcaption>Detail v pohybu</figcaption></figure>
+    <figure><img src="f/p-fl-basilico.jpg" alt="Lahev bazalkového oleje na břidlici s lístky bazalky"><figcaption>Produkt</figcaption></figure>
+    <figure><img src="f/p-pour-dish.jpg" alt="Nalévání oleje do misky s jídlem"><figcaption>Jídlo</figcaption></figure>
+    <figure><img src="f/p-bruschetta-plate.jpg" alt="Bruschetty s rajčaty a lahví oleje"><figcaption>Atmosféra</figcaption></figure>
+    <figure><img src="f/p-duo.jpg" alt="Dvě ženy se smějí s lahví oleje" style="object-position:50% 20%"><figcaption>Momentky</figcaption></figure>
+    <figure><img src="f/p-fl-limone.jpg" alt="Citronový olej s plátky citronu na břidlici"><figcaption>Řada produktů</figcaption></figure>
+  </div>
+</div></section>
+
+<section class="band dark"><div class="in">
+  <span class="tag o">růst profilu</span>
+  <h2>Olio Italiano: z 15 000 na zhruba 150 000 zhlédnutí měsíčně</h2>
+  <p class="lead">Během 3 měsíců jsem měsíční zhlédnutí profilu zvedl z 15 000 na zhruba 150 000 a tam je držím. Ne jedním virálním videem, ale pravidelným obsahem, který má vlastní tvář.</p>
+  <div class="tix">
+    <div class="tk"><em>PŘED</em><b>15 000</b><span>zhlédnutí profilu měsíčně</span></div>
+    <div class="tk"><em>ZA 3 MĚSÍCE</em><b>~150 000</b><span>zhlédnutí profilu měsíčně</span></div>
+    <div class="tk"><em>NEJLEPŠÍ REEL</em><b>174 000</b><span>zhlédnutí jednoho videa</span></div>
+  </div>
+</div></section>
+
+<section class="band"><div class="in">
+  <span class="tag">případová studie</span>
+  <h2>Dominik: od nuly k vlastnímu jménu</h2>
+  <p class="lead">Neměl účty, obsah ani vzhled. Místo kopírování trendů dostal vlastní sérii „Z policie“, vlastní barvy a styl titulků. Strategii, scénáře, natáčení, střih i vydávání jsem udělal já. Stejně bych to postavil u vás.</p>
+  <div class="tix">
+    <div class="tk"><em>ZA 5 TÝDNŮ</em><b>91 400</b><span>zhlédnutí na Instagramu, YouTube a TikToku</span></div>
+    <div class="tk"><em>NEJLEPŠÍ VIDEO</em><b>27 300</b><span>zhlédnutí na Instagramu</span></div>
+    <div class="tk"><em>TEMPO</em><b>4 týdně</b><span>videa na třech sítích</span></div>
+  </div>
+  <p class="src">Veřejné počty zhlédnutí od prvního videa 3. 11. do 7. 12. 2026.</p>
+</div></section>
+
+<section class="band dark"><div class="in story">
+  <div>
+    <span class="tag o">kdo jsem</span>
+    <h2>Bruno Bauer. Jeden člověk od nápadu po zveřejnění.</h2>
+    <p class="lead">Nejsem agentura s pěti mezičlánky. Scénář píšu já, kameru držím já, stříhám já a vydávám já. Proto se věci nehýbou týdny, ale dny, a víte přesně, s kým mluvíte.</p>
+    <p class="lead">Postavil jsem si vlastní studio: nástroje na střih, grafiku i plánování obsahu. Díky tomu zvládám pravidelný obsah pro několik klientů najednou ve stálé kvalitě.</p>
+  </div>
+  <ul>
+    <li><b>Olio Italiano</b>YouTube, shorty, focení a příspěvky s vlastním kresleným vzhledem.</li>
+    <li><b>Naturapura</b>Pravidelné reely a podcast stříhaný na YouTube včetně grafiky.</li>
+    <li><b>Dominik</b>Skeče o financích, 4 videa týdně na třech sítích, vlastní vizuální styl.</li>
+    <li><b>Value Companion</b>Příspěvky na LinkedIn pro poradenskou firmu na německy mluvící trh.</li>
+  </ul>
+</div></section>
+
+<section class="band"><div class="in">
+  <h2>Jak by spolupráce vypadala</h2>
+  <ol class="steps">
+    <li><b>Schůzka a rešerše</b>Co vaše kino dělá jinak, kdo k vám chodí a co okolní kina na sítích nedělají.</li>
+    <li><b>Plán podle programu</b>Každý měsíc rozpis videí navázaný na premiéry a akce. Vedení ho vidí dopředu.</li>
+    <li><b>Natáčení a focení</b>Jedno až dvě natáčení v kině měsíčně. Bez omezení provozu.</li>
+    <li><b>Střih a schválení</b>Každé video pošlu ke schválení. Nic nejde ven bez vašeho ano.</li>
+    <li><b>Vydávání a čísla</b>Instagram, TikTok, Facebook. Popisky, obálky a jednou měsíčně přehled, co fungovalo.</li>
+  </ol>
+</div></section>
+
+<footer class="band dot" style="background-color:var(--lim);color:#0F2E22"><div class="in">
+  <b style="text-shadow:3px 3px 0 #F4F1EA">Bruno Bauer</b>
+  <p style="margin-top:6px;font-weight:700">Instagram @thebauerbruno · Pomáhám podnikatelům být vidět na sockách.</p>
+</div></footer>
+
+<script>
+{
+const bs=[...document.querySelectorAll('.reel .snd')];
+const set=(b,on)=>{const v=b.previousElementSibling;v.muted=!on;b.textContent=on?'Ztlumit':'Pustit zvuk';b.setAttribute('aria-pressed',String(on))};
+bs.forEach(b=>b.addEventListener('click',()=>{const v=b.previousElementSibling,on=v.muted;bs.forEach(o=>set(o,false));if(on){set(b,true);v.currentTime=0;v.play().catch(()=>{})}}));
+}
+</script>
+</body>
+</html>
